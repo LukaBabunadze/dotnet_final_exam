@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome@(User.Identity?.IsAuthenticated == true ? ", " + User.Identity!.Name : "")!</h1>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p>You are authenticated.</p>
+        <a class="btn btn-outline-danger" asp-controller="Account" asp-action="Unregister">Unregister (sign out)</a>
+    }
+    else
+    {
+        <p>You are not authenticated.</p>
+        <a class="btn btn-primary" asp-controller="Account" asp-action="Register">Go to Register</a>
+    }
+</div>
